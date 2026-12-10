@@ -35,23 +35,11 @@
   var groups = document.querySelectorAll('details[name]');
   Array.prototype.forEach.call(groups, function (d) {
     d.addEventListener('toggle', function () {
-      if (!d.open || printing) return;
+      if (!d.open) return;
       Array.prototype.forEach.call(groups, function (o) {
         if (o !== d && o.open && o.getAttribute('name') === d.getAttribute('name')) o.open = false;
       });
     });
-  });
-
-  /* Wydruk: rozwiń wszystkie kategorie, potem przywróć stan */
-  var printing = false, wasOpen = [];
-  window.addEventListener('beforeprint', function () {
-    printing = true;
-    wasOpen = Array.prototype.map.call(groups, function (d) { return d.open; });
-    Array.prototype.forEach.call(groups, function (d) { d.removeAttribute('name'); d.open = true; });
-  });
-  window.addEventListener('afterprint', function () {
-    Array.prototype.forEach.call(groups, function (d, i) { d.open = wasOpen[i]; d.setAttribute('name', 'tematy'); });
-    setTimeout(function () { printing = false; }, 0);
   });
 
   /* Formularz: komunikaty błędów przy polach */

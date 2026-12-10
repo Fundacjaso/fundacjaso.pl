@@ -472,8 +472,8 @@ h3 {
 .footer-grid { padding-top: 2.5rem; border-top: 1px solid rgba(241, 245, 242, .16); }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem clamp(2.5rem, 7vw, 6rem);
 }
 .footer-name { color: var(--on-green); font-weight: 600; }
@@ -517,7 +517,7 @@ h3 {
   .hero-line { display: inline; white-space: normal; }
   .rotator { display: block; white-space: nowrap; }
   .service-list, .steps, .form { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { flex-direction: column; }
   .wordmark-text { font-size: .875rem; }
 }
 
